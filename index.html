@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Produscope – Student Fintech MVP (Prototype)</title>
+<style>
+  :root{
+    --bg1:#0ea5e9; --bg2:#10b981;
+    --card:#0b1220; --muted:#8fa1b3;
+    --text:#e8f0ff; --shadow: 0 10px 30px rgba(0,0,0,.25);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:sans-serif}
+  body{color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2));display:flex;align-items:center;justify-content:center;padding:16px}
+  .phone{width:min(390px,100%);height:740px;background:#0b1220;border-radius:34px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+  .statusbar{height:26px;background:rgba(255,255,255,.05)}
+  .screen{position:absolute;inset:26px 0 0 0;display:none;flex-direction:column}
+  .screen.active{display:flex;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .header{padding:16px;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+  .header h1{font-size:18px;margin:0}
+  .content{padding:16px;overflow:auto;flex:1}
+  .card{background:rgba(255,255,255,.05);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+  .btn{background:#0ea5e9;color:#fff;border:none;border-radius:12px;padding:10px 14px;margin-top:10px;cursor:pointer}
+  .btn-ghost{background:rgba(255,255,255,.1)}
+  input,select{width:100%;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;margin-top:6px}
+  .nav{height:56px;display:flex;justify-content:space-around;align-items:center;background:rgba(255,255,255,.05)}
+  .nav a{color:#aaa;text-decoration:none;font-size:12px}
+  .nav a.active{color:#0ea5e9;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"></div>
+
+  <section class="screen active" id="scr-onboard">
+    <div class="content">
+      <div class="card" style="text-align:center">
+        <h2>Produscope</h2>
+        <p>Smarter Money for Students</p>
+        <p style="font-size:12px;color:#ccc">Team: Finovators | By: Harshita Gautam</p>
+      </div>
+      <div class="card">
+        <label>Monthly Allowance</label>
+        <input type="number" value="6000"/>
+        <label>Name</label>
+        <input type="text" value="Ravi"/>
+        <button class="btn" onclick="nav('scr-home')">Start</button>
+      </div>
+    </div>
+    <div class="nav"><a class="active">Onboard</a></div>
+  </section>
+
+  <section class="screen" id="scr-home">
+    <div class="header"><h1>Dashboard</h1></div>
+    <div class="content">
+      <div class="card"><h3>Balance: ₹6000</h3></div>
+      <div class="card"><button class="btn" onclick="nav('scr-add')">+ Add Expense</button></div>
+      <div class="card"><button class="btn" onclick="nav('scr-split')">Smart Split</button></div>
+      <div class="card"><button class="btn" onclick="nav('scr-save')">Savings Goal</button></div>
+      <div class="card"><button class="btn" onclick="nav('scr-report')">Weekly Report</button></div>
+    </div>
+    <div class="nav">
+      <a class="active" onclick="nav('scr-home')">Home</a>
+      <a onclick="nav('scr-add')">Add</a>
+      <a onclick="nav('scr-split')">Split</a>
+      <a onclick="nav('scr-save')">Save</a>
+    </div>
+  </section>
+
+  <section class="screen" id="scr-add">
+    <div class="header"><h1>Add Expense</h1></div>
+    <div class="content">
+      <div class="card">
+        <label>Amount</label><input type="number"/>
+        <label>Category</label><select><option>Food</option><option>Rent</option></select>
+        <button class="btn">Add</button>
+      </div>
+    </div>
+    <div class="nav"><a onclick="nav('scr-home')">Home</a><a class="active">Add</a></div>
+  </section>
+
+  <section class="screen" id="scr-split">
+    <div class="header"><h1>Smart Split</h1></div>
+    <div class="content">
+      <div class="card">
+        <label>Total Bill</label><input type="number"/>
+        <label>Members</label><input type="text" placeholder="Ravi, Priya"/>
+        <button class="btn">Split</button>
+      </div>
+    </div>
+    <div class="nav"><a onclick="nav('scr-home')">Home</a><a class="active">Split</a></div>
+  </section>
+
+  <section class="screen" id="scr-save">
+    <div class="header"><h1>Savings Goal</h1></div>
+    <div class="content">
+      <div class="card">
+        <label>Goal Name</label><input type="text"/>
+        <label>Target</label><input type="number"/>
+        <button class="btn">Set Goal</button>
+      </div>
+    </div>
+    <div class="nav"><a onclick="nav('scr-home')">Home</a><a class="active">Save</a></div>
+  </section>
+
+  <section class="screen" id="scr-report">
+    <div class="header"><h1>Weekly Report</h1></div>
+    <div class="content">
+      <div class="card"><p>You saved ₹300 this week 🎉</p></div>
+    </div>
+    <div class="nav"><a onclick="nav('scr-home')">Home</a><a class="active">Report</a></div>
+  </section>
+
+</div>
+<script>
+function nav(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
